@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lomi Legacy Smart Cards | NFC Digital Business Cards</title>
+  <meta name="description" content="Lomi Legacy Smart Cards creates NFC digital business cards for one-tap networking, live profile sharing, and premium first impressions.">
+  <meta name="theme-color" content="#08111d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#08111d;--bg2:#101b2e;--panel:rgba(16,27,46,.72);--line:rgba(255,255,255,.09);--text:#eef4ff;--muted:#9fb0cf;--gold:#f7c948;--coral:#ff7a59;--cyan:#66d9ff;--lime:#d8ff5f;--shadow:0 24px 70px rgba(0,0,0,.34);--r:26px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Space Grotesk",sans-serif;color:var(--text);background:radial-gradient(circle at 10% 10%,rgba(247,201,72,.14),transparent 26%),radial-gradient(circle at 80% 20%,rgba(102,217,255,.12),transparent 18%),linear-gradient(180deg,#07101a 0%,#0c1524 46%,#101a2b 100%);overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(circle at center,black 40%,transparent 92%);opacity:.35}
+    body.admin-panel-open{padding-right:min(420px,100vw)}
+    a{text-decoration:none;color:inherit}button,input,textarea{font:inherit}button{border:0}img{max-width:100%}.wrap{width:min(1160px,calc(100% - 32px));margin:0 auto}
+    .top{position:sticky;top:0;z-index:20;background:rgba(6,10,18,.72);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .top .wrap{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:16px 0}
+    .brand{display:flex;align-items:center;gap:14px}.mark{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,var(--gold),#fff0b7);color:#09111d;font:1.5rem "Bebas Neue",sans-serif;letter-spacing:.08em;flex:0 0 44px}.mark img{width:100%;height:100%;object-fit:cover;display:block}.mark span{display:grid;place-items:center;width:100%;height:100%}
+    .brand b{display:block;font-size:.98rem}.brand span{display:block;font-size:.74rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+    nav{display:flex;gap:18px;align-items:center;color:var(--muted);font-size:.95rem}nav a:hover{color:var(--text)}.nav-cta,.admin-link,.admin-button{display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.nav-cta{padding:12px 18px;border-radius:999px;background:linear-gradient(135deg,var(--gold),#ffe9a4);color:#09111d;font-weight:700}.admin-link{padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--text)}
+    .hero{padding:74px 0 40px}.hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:38px;align-items:center}
+    .eyebrow{display:inline-flex;padding:10px 14px;border-radius:999px;background:rgba(247,201,72,.1);border:1px solid rgba(247,201,72,.25);color:#ffe9a3;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+    h1,h2{font-family:"Bebas Neue",sans-serif;letter-spacing:.05em;line-height:.94;margin:0}
+    h1{font-size:clamp(3.4rem,9vw,7rem);margin-top:18px}h1 span{color:var(--gold)}
+    .hero p,.section-head p,.card p,.info p,.contact p{color:var(--muted);line-height:1.8}
+    .hero p{max-width:620px;font-size:1.06rem;margin:16px 0 0}.actions,.chips{display:flex;flex-wrap:wrap;gap:12px}.actions{margin-top:28px}.chips{margin-top:24px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 22px;border-radius:999px;font-weight:700;border:1px solid transparent;transition:transform .2s ease}.btn:hover{transform:translateY(-2px)}
+    .btn-primary{background:linear-gradient(135deg,var(--gold),#ffe69a);color:#08111d;box-shadow:0 18px 36px rgba(247,201,72,.18)}.btn-ghost{border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
+    .chip{padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-size:.88rem;color:#d5def0}
+    .panel,.card,.info,.contact{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+    .sample-wrap{position:relative}.sample-wrap:before,.sample-wrap:after{content:"";position:absolute;border-radius:50%;filter:blur(18px);opacity:.8}.sample-wrap:before{width:170px;height:170px;right:7%;top:2%;background:rgba(247,201,72,.2)}.sample-wrap:after{width:180px;height:180px;left:0;bottom:8%;background:rgba(255,122,89,.16)}
+    .panel{position:relative;padding:24px;overflow:hidden}.panel:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 18% 16%,rgba(247,201,72,.18),transparent 20%),radial-gradient(circle at 80% 10%,rgba(102,217,255,.12),transparent 18%);pointer-events:none}
+    .panel-head,.sample-bottom,.sample-top,.price-head{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative;z-index:1}
+    .panel-head strong{font-size:.98rem}.panel-head span{display:block;color:var(--muted);font-size:.82rem}.pill,.tag{display:inline-flex;padding:9px 12px;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    .pill{background:linear-gradient(135deg,var(--lime),#f3ffb6);color:#0c1524}.tag{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08)}
+    .sample{position:relative;width:min(100%,420px);aspect-ratio:1.58/1;margin:18px auto 0;perspective:1200px}.sample-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1);box-shadow:0 24px 56px rgba(0,0,0,.42)}.sample.is-back .sample-inner{transform:rotateY(180deg)}
+    .face{position:absolute;inset:0;padding:22px;border-radius:28px;border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;justify-content:space-between;gap:12px;backface-visibility:hidden;overflow:hidden}
+    .front{background:radial-gradient(circle at 16% 16%,rgba(247,201,72,.24),transparent 22%),radial-gradient(circle at 78% 20%,rgba(255,122,89,.18),transparent 20%),linear-gradient(135deg,#11192c 0%,#16213a 48%,#211126 100%)}.back{transform:rotateY(180deg);background:radial-gradient(circle at 80% 16%,rgba(102,217,255,.16),transparent 18%),linear-gradient(135deg,#08111d 0%,#131c31 50%,#0b1326 100%)}
+    .face:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(120deg,transparent 0 8px,rgba(255,255,255,.03) 8px 10px,transparent 10px 18px);opacity:.28}
+    .sample-badge{display:inline-flex;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;position:relative;z-index:1}
+    .chip-nfc{width:62px;height:46px;border-radius:14px;background:linear-gradient(145deg,#fce17b,#f0b830);position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.35);z-index:1}.chip-nfc:before,.chip-nfc:after{content:"";position:absolute;left:12px;right:12px;height:2px;background:rgba(96,58,0,.4)}.chip-nfc:before{top:16px}.chip-nfc:after{top:26px}
+    .anime{position:relative;z-index:1;flex:1;display:grid;place-items:center;min-height:168px}.anime svg{width:100%;max-height:208px;filter:drop-shadow(0 18px 34px rgba(0,0,0,.34))}
+    .sample-brand{font-family:"Bebas Neue",sans-serif;font-size:1.9rem;line-height:.95;letter-spacing:.08em}.sample-brand small{display:block;margin-top:6px;font-size:.94rem;color:rgba(255,255,255,.75)}
+    .sample-price{font-size:1.7rem;font-weight:700;color:var(--gold);text-align:right}.sample-price span{display:block;color:rgba(255,255,255,.7);font-size:.82rem}
+    .qr{width:96px;height:96px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(90deg,#fff 10%,#111 10% 20%,#fff 20% 30%,#111 30% 40%,#fff 40% 50%,#111 50% 60%,#fff 60% 70%,#111 70% 80%,#fff 80% 90%,#111 90%),linear-gradient(#111 10%,#fff 10% 20%,#111 20% 30%,#fff 30% 40%,#111 40% 50%,#fff 50% 60%,#111 60% 70%,#fff 70% 80%,#111 80% 90%,#fff 90%);background-size:22px 22px}
+    .lines{display:grid;gap:10px;flex:1}.lines span{display:block;height:12px;border-radius:999px;background:rgba(255,255,255,.12)}.lines span:first-child{width:84%;height:16px}.lines span:nth-child(2){width:68%}.lines span:nth-child(3){width:92%}
+    .controls{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;position:relative;z-index:1}.controls button,.price-card button{cursor:pointer;font:inherit;font-weight:700}
+    .controls button{padding:12px 16px;border-radius:999px;color:var(--text);border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05)}
+    section{padding:36px 0}.section-head{margin-bottom:22px}.section-head h2{font-size:clamp(2.2rem,5vw,4rem);margin-top:12px}
+    .stats,.features,.split,.pricing,.contact-grid{display:grid;gap:18px}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.features{grid-template-columns:repeat(3,minmax(0,1fr))}.split,.contact-grid{grid-template-columns:1.05fr .95fr}.pricing{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .card,.info,.contact{padding:24px}.stat strong{display:block;font:1.8rem "Bebas Neue",sans-serif;color:var(--gold);letter-spacing:.08em}.stat span{color:var(--muted);font-size:.92rem}
+    .icon{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(247,201,72,.18),rgba(102,217,255,.14));border:1px solid rgba(255,255,255,.08);margin-bottom:16px}
+    .card h3,.price-card h3,.contact h3{margin:0 0 10px;font-size:1.12rem}.steps{display:grid;gap:14px;margin-top:18px}.step{display:grid;grid-template-columns:50px 1fr;gap:14px;align-items:start;padding:14px;border-radius:18px;background:rgba(255,255,255,.04)}.step b{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;background:rgba(247,201,72,.14);color:var(--gold);font:1.3rem "Bebas Neue",sans-serif;letter-spacing:.08em}
+    .price-card{padding:28px;transition:transform .2s ease,border-color .2s ease}.price-card.is-active{transform:translateY(-4px);border-color:rgba(247,201,72,.5)}.price-card strong{display:block;margin:12px 0 8px;font:3.3rem "Bebas Neue",sans-serif;letter-spacing:.06em;color:var(--gold)}.price-card strong span{font:400 .95rem "Space Grotesk",sans-serif;color:var(--muted)}
+    .list{list-style:none;padding:0;margin:20px 0 24px;display:grid;gap:12px}.list li{position:relative;padding-left:26px;color:#dce5f8}.list li:before{content:"";position:absolute;left:0;top:8px;width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#fff0b2);box-shadow:0 0 0 6px rgba(247,201,72,.08)}
+    .price-card button{width:100%;min-height:52px;border-radius:16px;border:0;background:linear-gradient(135deg,var(--gold),#ffe69b);color:#09111d}
+    .contact-list{display:grid;gap:14px;margin-top:22px}.row{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.04)}.row span{display:block;color:var(--muted);font-size:.84rem}.foot{padding:24px 0 40px;text-align:center;color:var(--muted);font-size:.92rem}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}.reveal.on{opacity:1;transform:none}
+    [data-edit-id]{transition:background .2s ease,outline-color .2s ease}
+    body.admin-mode [data-edit-id]{outline:1px dashed rgba(247,201,72,.55);outline-offset:6px;border-radius:10px;cursor:text}
+    body.admin-mode [data-edit-id]:hover{background:rgba(255,255,255,.05)}
+    body.admin-mode [data-edit-id]:focus{background:rgba(255,255,255,.07);outline-color:var(--cyan)}
+    .admin-hint{position:fixed;left:20px;bottom:20px;z-index:42;padding:12px 14px;border-radius:16px;background:rgba(8,17,29,.92);border:1px solid rgba(255,255,255,.1);box-shadow:var(--shadow);max-width:320px;font-size:.88rem;color:#dce5f8}
+    .admin-modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:24px;background:rgba(3,8,16,.72);backdrop-filter:blur(10px)}
+    .admin-modal.open{display:grid}
+    .admin-card{width:min(460px,100%);padding:24px;border-radius:24px;background:#0d1627;border:1px solid rgba(255,255,255,.12);box-shadow:var(--shadow)}
+    .admin-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+    .admin-top strong{display:block;font-size:1.1rem}
+    .admin-top span{display:block;color:var(--muted);font-size:.9rem;line-height:1.6}
+    .admin-top button{background:transparent;color:var(--muted);cursor:pointer}
+    .admin-field{display:grid;gap:8px;margin-top:16px}
+    .admin-field label{font-size:.9rem;color:#dce5f8}
+    .admin-field input,.admin-field textarea{width:100%;padding:13px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:var(--text)}
+    .admin-field textarea{min-height:96px;resize:vertical}
+    .admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .admin-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+    .admin-button{min-height:48px;padding:0 18px;border-radius:16px;background:linear-gradient(135deg,var(--gold),#ffe69b);color:#09111d;font-weight:700}
+    .admin-button.secondary{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:var(--text)}
+    .admin-note{margin:14px 0 0;color:var(--muted);font-size:.86rem;line-height:1.6}
+    .admin-status{margin-top:12px;color:#bfe5ff;font-size:.88rem;min-height:1.2em}
+    .admin-panel{position:fixed;top:0;right:0;bottom:0;z-index:45;width:min(420px,100%);background:rgba(7,14,24,.98);border-left:1px solid rgba(255,255,255,.08);box-shadow:-14px 0 40px rgba(0,0,0,.28);transform:translateX(100%);transition:transform .28s ease;overflow:auto}
+    .admin-panel.open{transform:translateX(0)}
+    .admin-panel-inner{padding:22px 22px 32px}
+    .admin-section{padding-top:18px;margin-top:18px;border-top:1px solid rgba(255,255,255,.08)}
+    .admin-section h4{margin:0 0 10px;font-size:1rem}
+    .admin-inline{display:flex;gap:10px;flex-wrap:wrap}
+    .admin-inline .admin-button,.admin-inline .admin-link{flex:1 1 150px}
+    @media (max-width:1024px){.hero-grid,.stats,.features,.split,.pricing,.contact-grid{grid-template-columns:1fr}}
+    @media (max-width:900px){body.admin-panel-open{padding-right:0}.admin-panel{width:100%}}
+    @media (max-width:760px){.top .wrap,nav{flex-wrap:wrap}.hero{padding-top:54px}h1{font-size:clamp(3rem,18vw,5rem)}.admin-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#top">
+        <div class="mark" aria-hidden="true">
+          <img id="brandLogo" alt="Brand logo" hidden>
+          <span id="brandInitials">LL</span>
+        </div>
+        <div id="brandText" data-edit-id="brand-text"><b>Lomi Legacy Smart Cards</b><span>NFC Digital Business Cards</span></div>
+      </a>
+      <nav>
+        <a href="#features"><span data-edit-id="nav-features">Features</span></a>
+        <a href="#pricing"><span data-edit-id="nav-pricing">Pricing</span></a>
+        <a href="#nfc"><span data-edit-id="nav-nfc">NFC</span></a>
+        <a class="nav-cta" href="#contact"><span data-edit-id="nav-order">Order</span></a>
+        <button class="admin-link" id="adminToggle" type="button">Sign In</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="reveal">
+          <div class="eyebrow" data-edit-id="hero-eyebrow">One Tap. Stronger First Impressions.</div>
+          <h1 data-edit-id="hero-title">TURN YOUR <span>BUSINESS CARD</span> INTO A SMART EXPERIENCE.</h1>
+          <p data-edit-id="hero-copy">Lomi Legacy Smart Cards helps professionals share their profile, phone, WhatsApp, email, socials, and portfolio with one tap. It feels modern, memorable, and far more useful than paper.</p>
+          <div class="actions">
+            <a class="btn btn-primary" id="heroOrder" href="https://wa.me/251920508303?text=Hello%20Lomi%20Legacy%20Smart%20Cards,%20I%20want%20to%20order%20the%20Standard%20NFC%20digital%20business%20card." target="_blank" rel="noopener noreferrer"><span data-edit-id="hero-order-label">Order on WhatsApp</span></a>
+            <a class="btn btn-ghost" href="#pricing"><span data-edit-id="hero-pricing-label">See Pricing</span></a>
+          </div>
+          <div class="chips">
+            <div class="chip" data-edit-id="hero-chip-1">NFC tap + QR backup</div>
+            <div class="chip" data-edit-id="hero-chip-2">Update details anytime</div>
+            <div class="chip" data-edit-id="hero-chip-3">No paper waste</div>
+          </div>
+        </div>
+
+        <div class="sample-wrap reveal">
+          <div class="panel">
+            <div class="panel-head">
+              <div data-edit-id="sample-head"><strong>Sample NFC Card</strong><span>Anime-inspired premium preview</span></div>
+              <div class="pill" id="planPill">Standard | 2500 ETB</div>
+            </div>
+            <div class="sample" id="sample">
+              <div class="sample-inner" id="sampleInner">
+                <div class="face front">
+                  <div class="sample-top">
+                    <div class="sample-badge" data-edit-id="sample-front-badge">Anime Inspired</div>
+                    <div class="chip-nfc" aria-hidden="true"></div>
+                  </div>
+                  <div class="anime">
+                    <svg viewBox="0 0 520 280" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#ffd66b"/>
+                          <stop offset="55%" stop-color="#ff7a59"/>
+                          <stop offset="100%" stop-color="#7f6bff"/>
+                        </linearGradient>
+                        <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#111a31"/>
+                          <stop offset="100%" stop-color="#28182d"/>
+                        </linearGradient>
+                      </defs>
+                      <g opacity=".22">
+                        <path d="M24 50 176 10 96 122Z" fill="#fff27d"/>
+                        <path d="M408 28 502 36 392 118Z" fill="#66d9ff"/>
+                        <path d="M432 198 510 160 500 252Z" fill="#ff7a59"/>
+                      </g>
+                      <circle cx="372" cy="112" r="70" fill="url(#g1)" opacity=".88"/>
+                      <path d="M218 62c-30 8-56 36-66 78-7 30-4 64 20 92 24 27 53 39 87 39 30 0 54-9 73-26 18-18 29-42 31-71 3-43-15-79-52-102-26-16-59-21-93-10Z" fill="url(#g2)"/>
+                      <path d="M214 86c-23 8-42 28-49 55-11 39 6 86 40 109 18 12 41 18 68 16 44-3 78-31 89-72 9-34 0-71-26-97-28-29-79-39-122-11Z" fill="#f5d5c7"/>
+                      <path d="M166 125c18-55 60-84 126-72 18 3 34 10 48 22-11-35-36-56-77-64-44-8-85 7-113 38-15 17-25 39-27 76l43-2Z" fill="url(#g2)"/>
+                      <path d="m178 159 34-17-6 39" fill="#111a31"/>
+                      <path d="m342 151-43-7 25 31" fill="#111a31"/>
+                      <path d="M225 158c18-9 35-10 53-3" stroke="#111a31" stroke-width="9" stroke-linecap="round"/>
+                      <path d="M232 171c14 9 28 9 42 0" stroke="#ff7a59" stroke-width="8" stroke-linecap="round"/>
+                      <path d="M240 191c14 4 28 4 43-1" stroke="#7d4032" stroke-width="6" stroke-linecap="round"/>
+                      <path d="M204 101c22-7 39-4 58 10" stroke="#111a31" stroke-width="12" stroke-linecap="round"/>
+                      <path d="M288 110c18-10 37-12 55-4" stroke="#111a31" stroke-width="12" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <div class="sample-bottom">
+                    <div class="sample-brand" data-edit-id="sample-front-brand">LOMI LEGACY<small>SMART CARDS</small></div>
+                    <div class="sample-price" id="samplePrice">2500 ETB<span>Standard NFC card</span></div>
+                  </div>
+                </div>
+                <div class="face back">
+                  <div class="sample-top">
+                    <div class="sample-badge" data-edit-id="sample-back-badge">Tap Or Scan</div>
+                    <div class="sample-badge" id="backPlan">Standard</div>
+                  </div>
+                  <div style="display:flex;gap:18px;align-items:center;position:relative;z-index:1">
+                    <div class="qr"></div>
+                    <div class="lines"><span></span><span></span><span></span></div>
+                  </div>
+                  <div class="sample-bottom">
+                    <div class="sample-brand" style="font-size:1.5rem" data-edit-id="sample-back-copy">Lomi Legacy<small>Share links and contacts instantly.</small></div>
+                    <div class="sample-badge" data-edit-id="sample-no-app">No App Needed</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="controls">
+              <button type="button" id="frontBtn"><span data-edit-id="front-btn-label">Show Front</span></button>
+              <button type="button" id="backBtn"><span data-edit-id="back-btn-label">Show Back</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap stats reveal">
+        <div class="card stat" data-edit-id="stat-1"><strong>1 Tap</strong><span>Instant sharing from the card to a phone.</span></div>
+        <div class="card stat" data-edit-id="stat-2"><strong>0 Reprints</strong><span>Update details later without printing again.</span></div>
+        <div class="card stat" data-edit-id="stat-3"><strong>24/7</strong><span>Your profile is always ready to open.</span></div>
+        <div class="card stat" data-edit-id="stat-4"><strong>2 Plans</strong><span>Simple Standard and Premium pricing.</span></div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head reveal" data-edit-id="features-head">
+          <div class="eyebrow">Features</div>
+          <h2>BUILT FOR MODERN NETWORKING</h2>
+          <p>Lomi Legacy NFC cards are designed to make your first impression faster, smarter, and more useful than a normal paper card.</p>
+        </div>
+        <div class="features">
+          <article class="card reveal"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 8a6 6 0 0 1 12 0" stroke="#F7C948" stroke-width="2" stroke-linecap="round"/><path d="M9 11a3 3 0 0 1 6 0" stroke="#66D9FF" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15" r="1.6" fill="#FF7A59"/></svg></div><div data-edit-id="feature-1-copy"><h3>One-tap NFC sharing</h3><p>Tap the card and open a live digital profile with your contact details and links.</p></div></article>
+          <article class="card reveal"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 19 19 5" stroke="#66D9FF" stroke-width="2" stroke-linecap="round"/><path d="M7 7h10v10" stroke="#F7C948" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div data-edit-id="feature-2-copy"><h3>Update anytime</h3><p>Change your phone, socials, website, and profile without replacing the physical card.</p></div></article>
+          <article class="card reveal"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="3" stroke="#F7C948" stroke-width="2"/><path d="M4 9h16" stroke="#66D9FF" stroke-width="2"/></svg></div><div data-edit-id="feature-3-copy"><h3>Smart digital profile</h3><p>Show your name, brand, socials, custom links, portfolio, and call-to-action buttons in one place.</p></div></article>
+          <article class="card reveal"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 5v14" stroke="#66D9FF" stroke-width="2" stroke-linecap="round"/><path d="M6 11h12" stroke="#F7C948" stroke-width="2" stroke-linecap="round"/></svg></div><div data-edit-id="feature-4-copy"><h3>QR backup</h3><p>Even when someone does not tap the card, they can still scan and open the same profile.</p></div></article>
+          <article class="card reveal"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M7 17c5 0 10-4 10-9" stroke="#F7C948" stroke-width="2" stroke-linecap="round"/><path d="M6 13 7 17l4-1" stroke="#66D9FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div data-edit-id="feature-5-copy"><h3>Save to contacts</h3><p>People can call, email, WhatsApp, or save your details right after the first meeting.</p></div></article>
+          <article class="card reveal"><div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 20h16" stroke="#F7C948" stroke-width="2" stroke-linecap="round"/><path d="M7 16V9" stroke="#66D9FF" stroke-width="2" stroke-linecap="round"/><path d="M12 16V5" stroke="#66D9FF" stroke-width="2" stroke-linecap="round"/></svg></div><div data-edit-id="feature-6-copy"><h3>Premium impression</h3><p>Stand out with a modern smart card experience instead of handing over something disposable.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="nfc">
+      <div class="wrap split">
+        <article class="info reveal">
+          <div class="section-head" data-edit-id="nfc-head">
+            <div class="eyebrow">NFC Description</div>
+            <h2>WHAT IS AN NFC DIGITAL BUSINESS CARD?</h2>
+            <p>NFC means Near Field Communication. It is a smart chip inside the card that lets a phone open your digital business profile when the card is tapped or brought close to the phone. That profile can stay updated even after the card is printed.</p>
+          </div>
+          <div class="steps">
+            <div class="step"><b>01</b><div data-edit-id="nfc-step-1"><strong>Tap the card</strong><p>The other person taps your Lomi Legacy smart card with their phone.</p></div></div>
+            <div class="step"><b>02</b><div data-edit-id="nfc-step-2"><strong>Open your profile</strong><p>Your contact buttons, socials, links, and portfolio appear instantly.</p></div></div>
+            <div class="step"><b>03</b><div data-edit-id="nfc-step-3"><strong>Stay current</strong><p>You can update details later without reprinting new cards.</p></div></div>
+          </div>
+        </article>
+        <article class="info reveal">
+          <div class="section-head" data-edit-id="why-head">
+            <div class="eyebrow">Why Lomi Legacy</div>
+            <h2>WHY IT FEELS BETTER THAN PAPER</h2>
+          </div>
+          <div class="steps">
+            <div class="step"><b>A</b><div data-edit-id="why-step-1"><strong>Faster first impression</strong><p>You look modern, prepared, and memorable from the very first tap.</p></div></div>
+            <div class="step"><b>B</b><div data-edit-id="why-step-2"><strong>More useful</strong><p>People can actually act on your details instead of typing them manually.</p></div></div>
+            <div class="step"><b>C</b><div data-edit-id="why-step-3"><strong>Less waste</strong><p>No more outdated stacks of paper cards after every small contact update.</p></div></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="wrap">
+        <div class="section-head reveal" data-edit-id="pricing-head">
+          <div class="eyebrow">Pricing</div>
+          <h2>CHOOSE YOUR CARD</h2>
+          <p>Tap a plan below to make it the active order option for the landing page buttons.</p>
+        </div>
+        <div class="pricing">
+          <article class="price-card card is-active reveal" data-plan="Standard" data-price="2500 ETB" data-card-key="standard">
+            <div class="tag" data-edit-id="standard-tag">Most Popular Start</div>
+            <h3 data-edit-id="standard-title">Standard NFC Card</h3>
+            <p data-edit-id="standard-copy">A clean smart card for everyday meetings, events, and networking.</p>
+            <strong id="standardPriceDisplay">2500 ETB <span>per card</span></strong>
+            <ul class="list" data-edit-id="standard-list">
+              <li>NFC tap sharing</li>
+              <li>QR backup access</li>
+              <li>Editable digital profile</li>
+              <li>Contact buttons and socials</li>
+            </ul>
+            <button type="button" id="standardChoose">Choose Standard</button>
+          </article>
+          <article class="price-card card reveal" data-plan="Premium" data-price="4500 ETB" data-card-key="premium">
+            <div class="tag" data-edit-id="premium-tag">Premium Presence</div>
+            <h3 data-edit-id="premium-title">Premium NFC Card</h3>
+            <p data-edit-id="premium-copy">A stronger, more elevated card presentation for standout personal branding.</p>
+            <strong id="premiumPriceDisplay">4500 ETB <span>per card</span></strong>
+            <ul class="list" data-edit-id="premium-list">
+              <li>Everything in Standard</li>
+              <li>More premium overall look</li>
+              <li>Great for founders and creatives</li>
+              <li>Best for bold first impressions</li>
+            </ul>
+            <button type="button" id="premiumChoose">Choose Premium</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap contact-grid">
+        <article class="contact reveal">
+          <div class="section-head" data-edit-id="contact-head">
+            <div class="eyebrow">Ready To Order?</div>
+            <h2>LET LOMI LEGACY BUILD YOUR SMART CARD</h2>
+            <p>Select your plan and contact Lomi Legacy directly. The order button updates automatically based on the selected card type.</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" id="footerOrder" href="https://wa.me/251920508303?text=Hello%20Lomi%20Legacy%20Smart%20Cards,%20I%20want%20to%20order%20the%20Standard%20NFC%20digital%20business%20card." target="_blank" rel="noopener noreferrer">Order Standard</a>
+            <a class="btn btn-ghost" id="emailCta" href="mailto:sofi122112@gmail.com"><span data-edit-id="email-cta-label">Email Lomi Legacy</span></a>
+          </div>
+        </article>
+        <article class="contact reveal">
+          <h3 data-edit-id="contact-title">Contact Lomi Legacy</h3>
+          <p data-edit-id="contact-copy">Reach out for orders, custom requests, or questions about your NFC smart card.</p>
+          <div class="contact-list">
+            <a class="row" id="phoneLink" href="tel:+251920508303"><div><span data-edit-id="phone-label">Phone</span><strong id="phoneValue">+251 920 508 303</strong></div></a>
+            <a class="row" id="whatsappLink" href="https://wa.me/251920508303" target="_blank" rel="noopener noreferrer"><div><span data-edit-id="whatsapp-label">WhatsApp</span><strong id="whatsappValue">+251 920 508 303</strong></div></a>
+            <a class="row" id="emailLink" href="mailto:sofi122112@gmail.com"><div><span data-edit-id="email-label">Email</span><strong id="emailValue">sofi122112@gmail.com</strong></div></a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="foot wrap" data-edit-id="footer-copy">Lomi Legacy Smart Cards helps you replace paper cards with a smarter, more memorable digital networking experience.</div>
+
+  <div class="admin-hint" id="adminHint" hidden>Admin mode is active. Click any highlighted text to edit it. Use the panel to update logo, contact details, plans, and login credentials.</div>
+
+  <div class="admin-modal" id="adminModal" aria-hidden="true">
+    <div class="admin-card">
+      <div class="admin-top">
+        <div>
+          <strong>Admin Sign In</strong>
+          <span>Use the admin email and password to unlock editing for this page.</span>
+        </div>
+        <button type="button" id="loginClose">Close</button>
+      </div>
+      <div class="admin-field">
+        <label for="loginUsername">Username</label>
+        <input id="loginUsername" type="email" placeholder="Admin email">
+      </div>
+      <div class="admin-field">
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" placeholder="Admin password">
+      </div>
+      <div class="admin-actions">
+        <button class="admin-button" type="button" id="loginSubmit">Sign In</button>
+        <button class="admin-button secondary" type="button" id="loginCancel">Cancel</button>
+      </div>
+      <div class="admin-status" id="loginStatus"></div>
+      <p class="admin-note">This admin system is local to this static page and browser. It is convenient, but not secure enough for a public production admin system.</p>
+    </div>
+  </div>
+
+  <aside class="admin-panel" id="adminPanel" aria-hidden="true">
+    <div class="admin-panel-inner">
+      <div class="admin-top">
+        <div>
+          <strong>Admin Panel</strong>
+          <span>Changes are saved in this browser. You can edit the highlighted text directly on the page.</span>
+        </div>
+        <button type="button" id="adminClose">Close</button>
+      </div>
+      <div class="admin-status" id="adminStatus"></div>
+
+      <section class="admin-section">
+        <h4>Site Details</h4>
+        <div class="admin-field">
+          <label for="siteTitleInput">Page title</label>
+          <input id="siteTitleInput" type="text">
+        </div>
+        <div class="admin-field">
+          <label for="metaDescriptionInput">Meta description</label>
+          <textarea id="metaDescriptionInput"></textarea>
+        </div>
+        <div class="admin-field">
+          <label for="logoUrlInput">Logo image URL</label>
+          <input id="logoUrlInput" type="url" placeholder="https://example.com/logo.png">
+        </div>
+        <div class="admin-field">
+          <label for="logoFileInput">Or upload a logo from your computer</label>
+          <input id="logoFileInput" type="file" accept="image/*">
+        </div>
+        <div class="admin-inline">
+          <button class="admin-button secondary" type="button" id="clearLogo">Remove Logo</button>
+        </div>
+      </section>
+
+      <section class="admin-section">
+        <h4>Contact Details</h4>
+        <div class="admin-grid">
+          <div class="admin-field">
+            <label for="phoneInput">Phone</label>
+            <input id="phoneInput" type="text">
+          </div>
+          <div class="admin-field">
+            <label for="whatsappInput">WhatsApp</label>
+            <input id="whatsappInput" type="text">
+          </div>
+        </div>
+        <div class="admin-field">
+          <label for="emailInput">Email</label>
+          <input id="emailInput" type="email">
+        </div>
+      </section>
+
+      <section class="admin-section">
+        <h4>Plan Settings</h4>
+        <div class="admin-grid">
+          <div class="admin-field">
+            <label for="standardNameInput">Standard plan name</label>
+            <input id="standardNameInput" type="text">
+          </div>
+          <div class="admin-field">
+            <label for="standardPriceInput">Standard plan price</label>
+            <input id="standardPriceInput" type="text">
+          </div>
+          <div class="admin-field">
+            <label for="premiumNameInput">Premium plan name</label>
+            <input id="premiumNameInput" type="text">
+          </div>
+          <div class="admin-field">
+            <label for="premiumPriceInput">Premium plan price</label>
+            <input id="premiumPriceInput" type="text">
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-section">
+        <h4>Admin Login</h4>
+        <div class="admin-field">
+          <label for="adminUsernameInput">Admin username</label>
+          <input id="adminUsernameInput" type="email">
+        </div>
+        <div class="admin-field">
+          <label for="adminPasswordInput">Admin password</label>
+          <input id="adminPasswordInput" type="text">
+        </div>
+        <p class="admin-note">These credentials are stored in the page's local browser storage. For a real secure admin system, this should move to a backend.</p>
+      </section>
+
+      <section class="admin-section">
+        <div class="admin-inline">
+          <button class="admin-button" type="button" id="saveSettings">Save Settings</button>
+          <button class="admin-button secondary" type="button" id="resetSettings">Reset Local Changes</button>
+          <button class="admin-button secondary" type="button" id="signOutAdmin">Sign Out</button>
+        </div>
+      </section>
+    </div>
+  </aside>
+
+  <script>
+    const STORAGE_KEY = 'lomiLandingAdminState.v1';
+    const SESSION_KEY = 'lomiLandingAdminSession.v1';
+    const sample = document.getElementById('sample');
+    const sampleInner = document.getElementById('sampleInner');
+    const planPill = document.getElementById('planPill');
+    const samplePrice = document.getElementById('samplePrice');
+    const backPlan = document.getElementById('backPlan');
+    const heroOrder = document.getElementById('heroOrder');
+    const footerOrder = document.getElementById('footerOrder');
+    const emailCta = document.getElementById('emailCta');
+    const phoneLink = document.getElementById('phoneLink');
+    const phoneValue = document.getElementById('phoneValue');
+    const whatsappLink = document.getElementById('whatsappLink');
+    const whatsappValue = document.getElementById('whatsappValue');
+    const emailLink = document.getElementById('emailLink');
+    const emailValue = document.getElementById('emailValue');
+    const brandText = document.getElementById('brandText');
+    const brandLogo = document.getElementById('brandLogo');
+    const brandInitials = document.getElementById('brandInitials');
+    const adminToggle = document.getElementById('adminToggle');
+    const adminHint = document.getElementById('adminHint');
+    const adminModal = document.getElementById('adminModal');
+    const adminPanel = document.getElementById('adminPanel');
+    const loginUsername = document.getElementById('loginUsername');
+    const loginPassword = document.getElementById('loginPassword');
+    const loginStatus = document.getElementById('loginStatus');
+    const adminStatus = document.getElementById('adminStatus');
+    const siteTitleInput = document.getElementById('siteTitleInput');
+    const metaDescriptionInput = document.getElementById('metaDescriptionInput');
+    const logoUrlInput = document.getElementById('logoUrlInput');
+    const logoFileInput = document.getElementById('logoFileInput');
+    const phoneInput = document.getElementById('phoneInput');
+    const whatsappInput = document.getElementById('whatsappInput');
+    const emailInput = document.getElementById('emailInput');
+    const standardNameInput = document.getElementById('standardNameInput');
+    const standardPriceInput = document.getElementById('standardPriceInput');
+    const premiumNameInput = document.getElementById('premiumNameInput');
+    const premiumPriceInput = document.getElementById('premiumPriceInput');
+    const adminUsernameInput = document.getElementById('adminUsernameInput');
+    const adminPasswordInput = document.getElementById('adminPasswordInput');
+    const metaDescriptionTag = document.querySelector('meta[name="description"]');
+    const editableNodes = Array.from(document.querySelectorAll('[data-edit-id]'));
+    const cards = Array.from(document.querySelectorAll('.price-card'));
+    const planRefs = {
+      standard: {
+        card: document.querySelector('[data-card-key="standard"]'),
+        priceDisplay: document.getElementById('standardPriceDisplay'),
+        button: document.getElementById('standardChoose')
+      },
+      premium: {
+        card: document.querySelector('[data-card-key="premium"]'),
+        priceDisplay: document.getElementById('premiumPriceDisplay'),
+        button: document.getElementById('premiumChoose')
+      }
+    };
+
+    const defaultState = {
+      credentials: {
+        username: 'sofidigital08@gmail.com',
+        password: '+251913236153'
+      },
+      seo: {
+        title: document.title,
+        description: metaDescriptionTag ? metaDescriptionTag.getAttribute('content') || '' : ''
+      },
+      logo: {
+        src: ''
+      },
+      contact: {
+        phone: '+251920508303',
+        whatsapp: '+251920508303',
+        email: 'sofi122112@gmail.com'
+      },
+      plans: {
+        standard: {
+          name: 'Standard',
+          price: '2500 ETB'
+        },
+        premium: {
+          name: 'Premium',
+          price: '4500 ETB'
+        }
+      },
+      activePlanKey: 'standard',
+      content: {}
+    };
+
+    editableNodes.forEach((node) => {
+      defaultState.content[node.dataset.editId] = node.innerHTML;
+    });
+
+    function cloneState(source) {
+      return JSON.parse(JSON.stringify(source));
+    }
+
+    function loadState() {
+      const fresh = cloneState(defaultState);
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (!saved) {
+          return fresh;
+        }
+        return {
+          ...fresh,
+          credentials: { ...fresh.credentials, ...(saved.credentials || {}) },
+          seo: { ...fresh.seo, ...(saved.seo || {}) },
+          logo: { ...fresh.logo, ...(saved.logo || {}) },
+          contact: { ...fresh.contact, ...(saved.contact || {}) },
+          plans: {
+            standard: { ...fresh.plans.standard, ...((saved.plans && saved.plans.standard) || {}) },
+            premium: { ...fresh.plans.premium, ...((saved.plans && saved.plans.premium) || {}) }
+          },
+          activePlanKey: saved.activePlanKey || fresh.activePlanKey,
+          content: { ...fresh.content, ...(saved.content || {}) }
+        };
+      } catch (error) {
+        return fresh;
+      }
+    }
+
+    let state = loadState();
+    let saveTimer;
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (char) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[char]));
+    }
+
+    function normalizePhone(value) {
+      return String(value || '').replace(/\s+/g, '');
+    }
+
+    function normalizeWhatsApp(value) {
+      return String(value || '').replace(/[^\d]/g, '');
+    }
+
+    function getBrandName() {
+      const titleNode = brandText.querySelector('b');
+      return (titleNode ? titleNode.textContent : brandText.textContent).trim() || 'Lomi Legacy Smart Cards';
+    }
+
+    function getInitials(text) {
+      return text
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((part) => part[0].toUpperCase())
+        .join('') || 'LL';
+    }
+
+    function saveContentSnapshot() {
+      editableNodes.forEach((node) => {
+        state.content[node.dataset.editId] = node.innerHTML;
+      });
+    }
+
+    function persistState(message) {
+      saveContentSnapshot();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      adminStatus.textContent = message || 'Saved locally in this browser.';
+    }
+
+    function schedulePersist(message) {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => persistState(message), 200);
+    }
+
+    function openModal() {
+      adminModal.classList.add('open');
+      adminModal.setAttribute('aria-hidden', 'false');
+      loginStatus.textContent = '';
+      loginUsername.focus();
+    }
+
+    function closeModal() {
+      adminModal.classList.remove('open');
+      adminModal.setAttribute('aria-hidden', 'true');
+      loginStatus.textContent = '';
+    }
+
+    function openPanel() {
+      adminPanel.classList.add('open');
+      adminPanel.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('admin-panel-open');
+    }
+
+    function closePanel() {
+      adminPanel.classList.remove('open');
+      adminPanel.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('admin-panel-open');
+    }
+
+    function isAdminSession() {
+      return sessionStorage.getItem(SESSION_KEY) === 'true';
+    }
+
+    function setAdminMode(enabled) {
+      document.body.classList.toggle('admin-mode', enabled);
+      adminHint.hidden = !enabled;
+      adminToggle.textContent = enabled ? 'Admin Panel' : 'Sign In';
+      editableNodes.forEach((node) => {
+        if (enabled) {
+          node.setAttribute('contenteditable', 'true');
+          node.setAttribute('spellcheck', 'true');
+        } else {
+          node.removeAttribute('contenteditable');
+          node.removeAttribute('spellcheck');
+        }
+      });
+      if (!enabled) {
+        document.body.classList.remove('admin-panel-open');
+        closePanel();
+      }
+    }
+
+    function buildOrderLink(planName) {
+      const brandName = getBrandName();
+      const text = encodeURIComponent(`Hello ${brandName}, I want to order the ${planName} NFC digital business card.`);
+      return `https://wa.me/${normalizeWhatsApp(state.contact.whatsapp)}?text=${text}`;
+    }
+
+    function setFace(face) {
+      sample.classList.toggle('is-back', face === 'back');
+      sampleInner.style.transform = face === 'back' ? 'rotateY(180deg)' : 'rotateY(0deg)';
+    }
+
+    function applyLogo() {
+      if (state.logo.src) {
+        brandLogo.src = state.logo.src;
+        brandLogo.hidden = false;
+        brandInitials.hidden = true;
+      } else {
+        brandLogo.hidden = true;
+        brandLogo.removeAttribute('src');
+        brandInitials.hidden = false;
+        brandInitials.textContent = getInitials(getBrandName());
+      }
+    }
+
+    function applyContent() {
+      editableNodes.forEach((node) => {
+        const value = state.content[node.dataset.editId];
+        if (typeof value === 'string') {
+          node.innerHTML = value;
+        }
+      });
+    }
+
+    function applySeo() {
+      document.title = state.seo.title;
+      if (metaDescriptionTag) {
+        metaDescriptionTag.setAttribute('content', state.seo.description);
+      }
+    }
+
+    function applyContact() {
+      phoneValue.textContent = state.contact.phone;
+      whatsappValue.textContent = state.contact.whatsapp;
+      emailValue.textContent = state.contact.email;
+      phoneLink.href = `tel:${normalizePhone(state.contact.phone)}`;
+      whatsappLink.href = `https://wa.me/${normalizeWhatsApp(state.contact.whatsapp)}`;
+      emailLink.href = `mailto:${state.contact.email}`;
+      emailCta.href = `mailto:${state.contact.email}`;
+    }
+
+    function applyPlanSettings() {
+      Object.entries(planRefs).forEach(([key, refs]) => {
+        const plan = state.plans[key];
+        refs.card.dataset.plan = plan.name;
+        refs.card.dataset.price = plan.price;
+        refs.priceDisplay.innerHTML = `${escapeHtml(plan.price)} <span>per card</span>`;
+        refs.button.textContent = `Choose ${plan.name}`;
+      });
+    }
+
+    function setPlanByKey(key, options = {}) {
+      const activeKey = key in state.plans ? key : 'standard';
+      const plan = state.plans[activeKey];
+      state.activePlanKey = activeKey;
+      planPill.textContent = `${plan.name} | ${plan.price}`;
+      samplePrice.innerHTML = `${escapeHtml(plan.price)}<span>${escapeHtml(plan.name)} NFC card</span>`;
+      backPlan.textContent = plan.name;
+      const link = buildOrderLink(plan.name);
+      heroOrder.href = link;
+      footerOrder.href = link;
+      footerOrder.textContent = `Order ${plan.name}`;
+      cards.forEach((card) => card.classList.toggle('is-active', card.dataset.cardKey === activeKey));
+      if (options.persist !== false) {
+        persistState('Plan updated locally.');
+      }
+    }
+
+    function fillAdminInputs() {
+      siteTitleInput.value = state.seo.title;
+      metaDescriptionInput.value = state.seo.description;
+      logoUrlInput.value = state.logo.src.startsWith('data:') ? '' : state.logo.src;
+      logoUrlInput.placeholder = state.logo.src.startsWith('data:') ? 'A local uploaded logo is active' : 'https://example.com/logo.png';
+      phoneInput.value = state.contact.phone;
+      whatsappInput.value = state.contact.whatsapp;
+      emailInput.value = state.contact.email;
+      standardNameInput.value = state.plans.standard.name;
+      standardPriceInput.value = state.plans.standard.price;
+      premiumNameInput.value = state.plans.premium.name;
+      premiumPriceInput.value = state.plans.premium.price;
+      adminUsernameInput.value = state.credentials.username;
+      adminPasswordInput.value = state.credentials.password;
+    }
+
+    function applyState() {
+      applyContent();
+      applySeo();
+      applyContact();
+      applyPlanSettings();
+      applyLogo();
+      fillAdminInputs();
+      setPlanByKey(state.activePlanKey || 'standard', { persist: false });
+    }
+
+    function saveSettings() {
+      saveContentSnapshot();
+      state.seo.title = siteTitleInput.value.trim() || defaultState.seo.title;
+      state.seo.description = metaDescriptionInput.value.trim() || defaultState.seo.description;
+      state.contact.phone = phoneInput.value.trim() || defaultState.contact.phone;
+      state.contact.whatsapp = whatsappInput.value.trim() || state.contact.phone;
+      state.contact.email = emailInput.value.trim() || defaultState.contact.email;
+      state.plans.standard.name = standardNameInput.value.trim() || defaultState.plans.standard.name;
+      state.plans.standard.price = standardPriceInput.value.trim() || defaultState.plans.standard.price;
+      state.plans.premium.name = premiumNameInput.value.trim() || defaultState.plans.premium.name;
+      state.plans.premium.price = premiumPriceInput.value.trim() || defaultState.plans.premium.price;
+      state.credentials.username = adminUsernameInput.value.trim() || defaultState.credentials.username;
+      state.credentials.password = adminPasswordInput.value.trim() || defaultState.credentials.password;
+      if (logoUrlInput.value.trim()) {
+        state.logo.src = logoUrlInput.value.trim();
+      }
+      applyState();
+      persistState('Settings saved locally in this browser.');
+    }
+
+    function resetLocalChanges() {
+      const confirmed = window.confirm('Reset all local content, settings, logo, and admin credentials for this browser?');
+      if (!confirmed) {
+        return;
+      }
+      localStorage.removeItem(STORAGE_KEY);
+      state = loadState();
+      applyState();
+      persistState('All local changes were reset.');
+    }
+
+    document.getElementById('frontBtn').addEventListener('click', () => setFace('front'));
+    document.getElementById('backBtn').addEventListener('click', () => setFace('back'));
+
+    sample.addEventListener('pointermove', (event) => {
+      const rect = sample.getBoundingClientRect();
+      const px = (event.clientX - rect.left) / rect.width;
+      const py = (event.clientY - rect.top) / rect.height;
+      const ry = (px - 0.5) * 16;
+      const rx = (0.5 - py) * 14;
+      const flip = sample.classList.contains('is-back') ? ' rotateY(180deg)' : '';
+      sampleInner.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)${flip}`;
+    });
+
+    sample.addEventListener('pointerleave', () => {
+      sampleInner.style.transform = sample.classList.contains('is-back') ? 'rotateY(180deg)' : 'rotateY(0deg)';
+    });
+
+    cards.forEach((card) => {
+      card.querySelector('button').addEventListener('click', () => setPlanByKey(card.dataset.cardKey));
+    });
+
+    editableNodes.forEach((node) => {
+      node.addEventListener('input', () => {
+        state.content[node.dataset.editId] = node.innerHTML;
+        if (node.dataset.editId === 'brand-text') {
+          applyLogo();
+        }
+        schedulePersist('Text changes saved locally.');
+      });
+      node.addEventListener('blur', () => {
+        state.content[node.dataset.editId] = node.innerHTML;
+        if (node.dataset.editId === 'brand-text') {
+          applyLogo();
+        }
+        persistState('Text changes saved locally.');
+      });
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!document.body.classList.contains('admin-mode')) {
+        return;
+      }
+      if (event.target.closest('#adminPanel') || event.target.closest('#adminModal')) {
+        return;
+      }
+      const editable = event.target.closest('[data-edit-id]');
+      if (editable) {
+        event.preventDefault();
+        editable.focus();
+      }
+    }, true);
+
+    adminToggle.addEventListener('click', () => {
+      if (isAdminSession()) {
+        if (adminPanel.classList.contains('open')) {
+          closePanel();
+        } else {
+          openPanel();
+        }
+      } else {
+        openModal();
+      }
+    });
+
+    document.getElementById('loginSubmit').addEventListener('click', () => {
+      const username = loginUsername.value.trim();
+      const password = loginPassword.value;
+      if (username === state.credentials.username && password === state.credentials.password) {
+        sessionStorage.setItem(SESSION_KEY, 'true');
+        setAdminMode(true);
+        closeModal();
+        openPanel();
+        loginUsername.value = '';
+        loginPassword.value = '';
+        return;
+      }
+      loginStatus.textContent = 'Incorrect username or password.';
+    });
+
+    document.getElementById('loginCancel').addEventListener('click', closeModal);
+    document.getElementById('loginClose').addEventListener('click', closeModal);
+    document.getElementById('adminClose').addEventListener('click', closePanel);
+    document.getElementById('saveSettings').addEventListener('click', saveSettings);
+    document.getElementById('resetSettings').addEventListener('click', resetLocalChanges);
+    document.getElementById('signOutAdmin').addEventListener('click', () => {
+      sessionStorage.removeItem(SESSION_KEY);
+      setAdminMode(false);
+    });
+    document.getElementById('clearLogo').addEventListener('click', () => {
+      state.logo.src = '';
+      logoUrlInput.value = '';
+      logoFileInput.value = '';
+      applyLogo();
+      persistState('Logo removed locally.');
+    });
+
+    logoFileInput.addEventListener('change', () => {
+      const [file] = logoFileInput.files || [];
+      if (!file) {
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.logo.src = typeof reader.result === 'string' ? reader.result : '';
+        applyLogo();
+        fillAdminInputs();
+        persistState('Logo uploaded and saved locally.');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    adminModal.addEventListener('click', (event) => {
+      if (event.target === adminModal) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeModal();
+        closePanel();
+      }
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('on');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.16 });
+
+    document.querySelectorAll('.reveal').forEach((item) => observer.observe(item));
+    applyState();
+    setAdminMode(isAdminSession());
+    setFace('front');
+  </script>
+</body>
+</html>
